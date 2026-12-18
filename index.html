@@ -4,66 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마르다소프트 MarthaSoft</title>
-<meta name="description" content="MarthaSoft (마르다소프트) — game developer.">
+<meta name="description" content="MarthaSoft (마르다소프트) — game development studio.">
+<meta property="og:title" content="MarthaSoft">
+<meta property="og:description" content="MarthaSoft (마르다소프트) — game development studio.">
+<meta property="og:image" content="https://marthasoft.kr/img/hero-1200.jpg">
+<meta property="og:url" content="https://marthasoft.kr/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="lang.js"></script>
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="wrap">
-    <a class="logo" href="./">MarthaSoft</a>
-    <nav>
-      <a href="#games"><span class="ko">게임</span><span class="en">Games</span></a>
+    <a class="brand" href="./"><img src="img/logo.svg" alt="MarthaSoft" width="109" height="28"></a>
+    <nav class="nav">
+      <a href="#games" class="hide-sm"><span class="ko">게임</span><span class="en">Games</span></a>
       <a href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
       <a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a>
-      <button class="lang-btn" type="button"><span class="ko">English</span><span class="en">한국어</span></button>
+      <button class="lang-btn" type="button"><span class="ko">EN</span><span class="en">KO</span></button>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <h1>MarthaSoft</h1>
-    <p class="ko">마르다소프트는 게임을 만드는 스튜디오입니다.</p>
-    <p class="en">MarthaSoft is a game development studio.</p>
-  </div>
-
-  <section id="games">
+  <section class="hero">
     <div class="wrap">
-      <h2><span class="ko">게임</span><span class="en">Games</span></h2>
-      <div class="card">
-        <span class="ko">첫 게임을 준비하고 있습니다.</span>
-        <span class="en">Our first game is in development.</span>
+      <div class="hero-copy">
+        <p class="eyebrow">Game Development Studio</p>
+        <h1>MarthaSoft</h1>
+        <p class="lead ko">마르다소프트는 게임을 만드는 스튜디오입니다.</p>
+        <p class="lead en">MarthaSoft is a game development studio.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games"><span class="ko">게임 보기</span><span class="en">Our Games</span></a>
+          <a class="btn btn-ghost" href="#contact"><span class="ko">문의하기</span><span class="en">Contact Us</span></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="games" class="section">
     <div class="wrap">
-      <h2><span class="ko">문의</span><span class="en">Contact</span></h2>
-      <p class="ko">게임 이용, 결제, 계정 삭제 등 모든 문의는 아래 이메일로 보내 주세요.</p>
-      <p class="en">For game support, purchases, account deletion or any other inquiry, please email us.</p>
-      <p><a class="mail" href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a></p>
+      <div class="section-head">
+        <p class="eyebrow">Games</p>
+        <h2><span class="ko">게임</span><span class="en">Our Games</span></h2>
+      </div>
+      <div class="game-card">
+        <img class="mark" src="img/mark.svg" alt="">
+        <div>
+          <span class="badge">Coming Soon</span>
+          <h3><span class="ko">첫 게임을 준비하고 있습니다</span><span class="en">Our first game is in development</span></h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-card">
+        <p class="eyebrow">Contact</p>
+        <h2><span class="ko">문의하기</span><span class="en">Get in Touch</span></h2>
+        <p class="ko">게임 이용, 결제, 계정 삭제 등 모든 문의는 이메일로 보내 주세요.</p>
+        <p class="en">For game support, purchases, account deletion or any other inquiry, please email us.</p>
+        <a class="btn btn-white" href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <div class="ko">
-      <p>상호: 마르다소프트 (MarthaSoft)</p>
-      <p>사업자등록번호: 207-41-03858</p>
-      <p>주소: 경기도 광주시 포은대로 718-16 1층</p>
-      <p>이메일: marthasoft2026@gmail.com · <a href="privacy.html">개인정보처리방침</a></p>
+    <div class="footer-top">
+      <img src="img/logo.svg" alt="MarthaSoft" width="94" height="24">
+      <div class="footer-links">
+        <a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></a>
+        <a href="mailto:marthasoft2026@gmail.com"><span class="ko">이메일</span><span class="en">Email</span></a>
+      </div>
     </div>
-    <div class="en">
-      <p>MarthaSoft (마르다소프트)</p>
-      <p>Business Registration No.: 207-41-03858</p>
-      <p>Address: 1F, 718-16 Poeun-daero, Gwangju-si, Gyeonggi-do, Republic of Korea</p>
-      <p>Email: marthasoft2026@gmail.com · <a href="privacy.html">Privacy Policy</a></p>
+    <div class="footer-info ko">
+      <p>상호: 마르다소프트 (MarthaSoft) · 사업자등록번호: 207-41-03858</p>
+      <p>주소: 경기도 광주시 포은대로 718-16 1층 · 이메일: marthasoft2026@gmail.com</p>
+      <p class="copyright">© 2026 MarthaSoft. All rights reserved.</p>
     </div>
-    <p style="margin-top:12px">© 2026 MarthaSoft</p>
+    <div class="footer-info en">
+      <p>MarthaSoft (마르다소프트) · Business Registration No. 207-41-03858</p>
+      <p>1F, 718-16 Poeun-daero, Gwangju-si, Gyeonggi-do, Republic of Korea · marthasoft2026@gmail.com</p>
+      <p class="copyright">© 2026 MarthaSoft. All rights reserved.</p>
+    </div>
   </div>
 </footer>
 
