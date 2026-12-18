@@ -39,8 +39,19 @@ img { max-width: 100%; display: block; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand img { height: 28px; width: auto; }
 .nav { display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 500; }
-.nav a { color: var(--ink); }
+.nav a { color: var(--ink); position: relative; }
 .nav a:hover { color: var(--accent); text-decoration: none; }
+.nav a.active { color: var(--accent); font-weight: 700; }
+.nav { margin-left: auto; margin-right: 28px; }
+.header-tools { display: flex; align-items: center; gap: 8px; }
+.menu-btn {
+  display: none; width: 40px; height: 40px; border: 0; background: none; cursor: pointer;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0;
+}
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+html.menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+html.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+html.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .lang-btn {
   border: 1px solid var(--line); background: #fff; border-radius: 999px;
   padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
@@ -136,15 +147,52 @@ img { max-width: 100%; display: block; }
 .footer-info p { margin: 2px 0; }
 .copyright { margin-top: 20px !important; }
 
-/* ---------- document (privacy) ---------- */
-.doc-hero { background: var(--soft); padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-.doc-hero h1 { margin: 0 0 8px; color: var(--ink); font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
-.doc-hero .meta { margin: 0; color: var(--muted); }
+/* ---------- sub pages ---------- */
+.page-hero {
+  background: linear-gradient(135deg, #f8f8fc 0%, var(--accent-soft) 100%);
+  padding: 88px 0 72px; border-bottom: 1px solid var(--line);
+}
+.page-hero h1 { margin: 0; color: var(--ink); font-size: 48px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
+.page-hero .meta { margin: 12px 0 0; color: var(--muted); }
+.wrap.narrow { max-width: 860px; }
+.section-head.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.more { font-weight: 600; white-space: nowrap; }
+
+/* about */
+.about-intro { max-width: 760px; font-size: 20px; line-height: 1.8; color: var(--body); margin-bottom: 72px; }
+.about-intro p { margin: 0 0 16px; }
+.sub-title { margin: 0 0 20px; color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.info-table { max-width: 760px; font-size: 16px; }
+.info-table th { width: 200px; }
+
+/* news */
+.news-list { border-top: 2px solid var(--ink); }
+.news-item { display: flex; gap: 32px; padding: 22px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.news-item:hover { background: var(--soft); text-decoration: none; }
+.news-date { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.news-title { font-weight: 600; }
+.empty { margin: 0; padding: 80px 0; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+/* support */
+.support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.support-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 36px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+  box-shadow: var(--shadow);
+}
+.support-card h3 { margin: 0 0 10px; color: var(--ink); font-size: 21px; font-weight: 700; }
+.support-card p { margin: 0 0 28px; color: var(--muted); flex: 1; }
+.support-card .btn { height: 46px; padding: 0 20px; font-size: 15px; }
+.link-list { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+
+/* ---------- document (privacy, terms) ---------- */
 .doc { max-width: 860px; padding: 56px 32px 100px; }
 .doc > article > p:first-child { margin-top: 0; }
 .doc h2 { margin: 48px 0 14px; color: var(--ink); font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
-.doc ul { padding-left: 22px; }
+.doc h3 { margin: 28px 0 8px; color: var(--ink); font-size: 17px; font-weight: 700; }
+.doc ul, .doc ol { padding-left: 22px; }
 .doc li { margin: 6px 0; }
+.doc ol ul { margin-top: 6px; }
 .doc .note { color: var(--muted); font-size: 14px; }
 .doc .box { background: var(--accent-soft); border: 1px solid #dcdaf9; border-radius: 16px; padding: 24px 28px; }
 .table-scroll { overflow-x: auto; }
@@ -173,13 +221,34 @@ html.lang-ko .en, html.lang-en .ko { display: none !important; }
   .game-card { flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px 32px; }
   .contact-card { padding: 52px 32px; }
   .footer-top { flex-direction: column; align-items: flex-start; }
+  .footer-links { flex-wrap: wrap; }
+  .page-hero { padding: 64px 0 52px; }
+  .page-hero h1 { font-size: 38px; }
+  .support-grid { grid-template-columns: 1fr; }
+  .about-intro { font-size: 18px; margin-bottom: 56px; }
+
+  /* mobile menu */
+  .menu-btn { display: flex; }
+  .nav {
+    position: fixed; top: 72px; left: 0; right: 0; margin: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px rgba(20, 20, 40, .08);
+    padding: 8px 24px 16px;
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .nav a { padding: 16px 4px; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .nav a:last-child { border-bottom: 0; }
+  html.menu-open .nav { visibility: visible; opacity: 1; transform: none; }
 }
 @media (max-width: 560px) {
   .site-header .wrap { height: 64px; }
   .brand img { height: 22px; }
-  .nav { gap: 14px; font-size: 14px; }
-  .nav .hide-sm { display: none; }
+  .nav { top: 64px; }
   .hero h1 { font-size: 42px; }
-  .doc-hero h1 { font-size: 32px; }
+  .page-hero h1 { font-size: 32px; }
+  .info-table th { width: auto; white-space: normal; }
+  .news-item { flex-direction: column; gap: 4px; }
   .btn { height: 48px; padding: 0 22px; font-size: 15px; }
 }
