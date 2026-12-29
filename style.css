@@ -47,7 +47,7 @@ html.lang-ko .en, html.lang-en .ko { display: none !important; }
 /* ---------- 머리 ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; height: 68px; }
-.brand img { height: 30px; width: auto; }
+.brand img { height: 36px; width: auto; }
 .nav { display: flex; align-self: stretch; margin-left: 44px; gap: 34px; }
 .nav a[data-nav] { display: flex; align-items: center; position: relative; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
 .nav a[data-nav]:hover, .nav a.active { color: var(--blue); }
@@ -554,7 +554,7 @@ th { background: var(--soft); color: var(--ink); font-weight: 600; white-space: 
 @media (max-width: 960px) {
   .wrap { padding: 0 20px; }
   .site-header .wrap { height: 60px; }
-  .brand img { height: 26px; }
+  .brand img { height: 32px; }
   .header-search, .account { display: none; }
   .header-tools { margin-left: auto; }
   .menu-btn { display: flex; margin-right: -10px; }
