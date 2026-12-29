@@ -1,38 +1,27 @@
-<!--meta title_ko="고객지원 - 마르다소프트" title_en="Support - MarthaSoft" desc="MarthaSoft customer support: contact, account deletion, policies." nav="support"-->
-<div class="page-hero">
+<!--meta title_ko="고객센터 - 마르다소프트" title_en="Support - MarthaSoft" desc="마르다소프트 고객센터: 자주 묻는 질문, 1:1 문의, 계정 삭제 안내. MarthaSoft support." nav="support" js="support"-->
+<section class="cs-top">
   <div class="wrap">
-    <p class="eyebrow">Support</p>
-    <h1><span class="ko">고객지원</span><span class="en">Support</span></h1>
+    <h1><span class="ko">고객센터</span><span class="en">Support</span></h1>
+    <form class="search-field" id="search" role="search">
+      <input type="search" name="q" aria-label="도움말 검색 Search help" data-ph-ko="궁금한 내용을 검색해 보세요" data-ph-en="Search help articles" placeholder="궁금한 내용을 검색해 보세요">
+      <button type="submit" aria-label="검색 Search"><svg class="icon"><use href="img/icons.svg#search"/></svg></button>
+    </form>
   </div>
-</div>
-
-<main class="section">
-  <div class="wrap">
-    <div class="support-grid">
-      <div class="support-card">
-        <h3><span class="ko">이메일 문의</span><span class="en">Email Us</span></h3>
-        <p class="ko">게임 이용, 결제, 오류 등 모든 문의는 이메일로 보내 주세요. 게임 이름과 문의 내용을 함께 적어 주시면 더 빠르게 도와드릴 수 있습니다.</p>
-        <p class="en">For gameplay, purchases, bugs or any other questions, please email us with the game name and details of your inquiry.</p>
-        <a class="btn btn-primary" href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a>
-      </div>
-
-      <div class="support-card">
-        <h3><span class="ko">계정 및 데이터 삭제</span><span class="en">Account &amp; Data Deletion</span></h3>
-        <p class="ko">계정과 게임 데이터 삭제를 요청하는 방법, 삭제되는 정보와 보관되는 정보를 안내합니다.</p>
-        <p class="en">How to request deletion of your account and game data, and what is deleted or retained.</p>
-        <a class="btn btn-ghost ko" href="privacy.html#delete">삭제 요청 방법 보기</a>
-        <a class="btn btn-ghost en" href="privacy.html#delete-en">How to request deletion</a>
-      </div>
-
-      <div class="support-card">
-        <h3><span class="ko">약관 및 정책</span><span class="en">Terms &amp; Policies</span></h3>
-        <p class="ko">서비스 이용 조건과 개인정보 처리 방침을 확인할 수 있습니다.</p>
-        <p class="en">Read our terms of service and privacy policy.</p>
-        <div class="link-list">
-          <a href="terms.html"><span class="ko">이용약관 →</span><span class="en">Terms of Service →</span></a>
-          <a href="privacy.html"><span class="ko">개인정보처리방침 →</span><span class="en">Privacy Policy →</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
+</section>
+<main id="main" class="wrap page narrow-page">
+  <section>
+    <div class="block-head"><h2><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2></div>
+    <div class="tabs" id="cats"></div>
+    <div class="faq" id="faqs"></div>
+  </section>
+  <section id="ask" class="cs-ask">
+    <div class="block-head"><h2><span class="ko">1:1 문의</span><span class="en">Contact us</span></h2><a class="more" href="mypage.html#inquiries"><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></a></div>
+    <div id="ask-body"></div>
+  </section>
+  <section class="cs-links">
+    <a href="privacy.html#delete" class="ko"><b>계정 및 데이터 삭제</b><span>삭제 요청 방법과 삭제·보관되는 정보</span></a>
+    <a href="privacy.html#delete-en" class="en"><b>Account &amp; data deletion</b><span>How to request it, and what is deleted or kept</span></a>
+    <a href="terms.html"><b><span class="ko">이용약관</span><span class="en">Terms of Service</span></b><span><span class="ko">서비스 이용 조건</span><span class="en">Conditions of use</span></span></a>
+    <a href="privacy.html"><b><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></b><span><span class="ko">개인정보를 다루는 방법</span><span class="en">How we handle your data</span></span></a>
+  </section>
 </main>

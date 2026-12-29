@@ -1,0 +1,28 @@
+<!--meta title_ko="커뮤니티 - 마르다소프트" title_en="Community - MarthaSoft" desc="마르다소프트 게임·앱 커뮤니티: 정보, 공략, 자유로운 이야기. MarthaSoft community." nav="community" js="community"-->
+<main id="main" class="wrap page">
+  <div class="page-head">
+    <h1><span class="ko">커뮤니티</span><span class="en">Community</span></h1>
+    <a class="btn btn-primary" id="write" href="write.html"><svg class="icon"><use href="img/icons.svg#pen"/></svg><span class="ko">글쓰기</span><span class="en">Write</span></a>
+  </div>
+  <div class="filters">
+    <div class="tabs" id="boards"></div>
+    <select class="select" id="game" aria-label="게임·앱 Game"></select>
+    <select class="select" id="sort" aria-label="정렬 Sort"></select>
+    <form class="filter-search" id="search" role="search">
+      <input type="search" name="q" aria-label="글 검색 Search posts" data-ph-ko="제목·내용 검색" data-ph-en="Search posts" placeholder="제목·내용 검색">
+      <button type="submit" aria-label="검색 Search"><svg class="icon"><use href="img/icons.svg#search"/></svg></button>
+    </form>
+  </div>
+  <div class="community-cols">
+    <div>
+      <p class="result" id="result" hidden></p>
+      <div class="post-list-head" aria-hidden="true"><span><span class="ko">분류</span><span class="en">Board</span></span><span><span class="ko">제목</span><span class="en">Title</span></span><span><span class="ko">게임·앱</span><span class="en">Game</span></span><span><span class="ko">작성자</span><span class="en">Author</span></span><span><span class="ko">조회</span><span class="en">Views</span></span><span><span class="ko">추천</span><span class="en">Likes</span></span><span><span class="ko">날짜</span><span class="en">Date</span></span></div>
+      <ul class="post-list full" id="list"></ul>
+      <div id="pager"></div>
+    </div>
+    <aside>
+      <h2><span class="ko">인기글</span><span class="en">Popular</span></h2>
+      <ol class="rank-list" id="popular"></ol>
+    </aside>
+  </div>
+</main>

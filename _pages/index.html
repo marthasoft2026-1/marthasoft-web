@@ -1,47 +1,73 @@
-<!--meta title_ko="마르다소프트 MarthaSoft" title_en="MarthaSoft" desc="MarthaSoft (마르다소프트) — game development studio." nav=""-->
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Game Development Studio</p>
-        <h1>MarthaSoft</h1>
-        <p class="lead ko">마르다소프트는 게임을 만드는 스튜디오입니다.</p>
-        <p class="lead en">MarthaSoft is a game development studio.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="games.html"><span class="ko">게임 보기</span><span class="en">Our Games</span></a>
-          <a class="btn btn-ghost" href="about.html"><span class="ko">회사 소개</span><span class="en">About Us</span></a>
+<!--meta title_ko="마르다소프트 MarthaSoft" title_en="MarthaSoft" desc="마르다소프트의 게임과 앱, 커뮤니티, 고객센터. Games, community and support by MarthaSoft." nav="" js="home"-->
+<main id="main" class="home">
+  <h1 class="sr-only">마르다소프트 MarthaSoft</h1>
+
+  <div class="wrap top-grid">
+    <section class="banner" id="banner" aria-roledescription="carousel" aria-label="배너 Banners"></section>
+
+    <aside class="side">
+      <div class="login-card" id="login-card">
+        <a class="btn btn-primary btn-block" href="login.html"><span class="ko">마르다소프트 로그인</span><span class="en">Log in to MarthaSoft</span></a>
+        <div class="sns-row">
+          <span class="sns-label"><span class="ko">간편 로그인</span><span class="en">Continue with</span></span>
+          <a class="sns sns-google" href="login.html?with=google" aria-label="Google"><svg><use href="img/icons.svg#google"/></svg></a>
+          <a class="sns sns-kakao" href="login.html?with=kakao" aria-label="카카오 Kakao"><svg><use href="img/icons.svg#kakao"/></svg></a>
+          <a class="sns sns-naver" href="login.html?with=naver" aria-label="네이버 Naver"><svg><use href="img/icons.svg#naver"/></svg></a>
+        </div>
+        <div class="login-links">
+          <a href="signup.html"><span class="ko">회원가입</span><span class="en">Sign up</span></a>
+          <a href="reset.html"><span class="ko">비밀번호 찾기</span><span class="en">Forgot password</span></a>
         </div>
       </div>
+
+      <section class="notice-card">
+        <div class="card-head">
+          <h2><span class="ko">공지사항</span><span class="en">News</span></h2>
+          <a class="more" href="news.html"><span class="ko">더보기</span><span class="en">More</span></a>
+        </div>
+        <ul id="home-news" class="notice-list"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="wrap block">
+    <div class="block-head">
+      <h2><span class="ko">게임·앱</span><span class="en">Games &amp; Apps</span></h2>
+      <a class="more" href="games.html"><span class="ko">전체 보기</span><span class="en">View all</span></a>
+    </div>
+    <div id="home-games"></div>
+  </section>
+
+  <section class="wrap block community">
+    <div class="community-main">
+      <div class="block-head">
+        <h2><span class="ko">커뮤니티</span><span class="en">Community</span></h2>
+        <div class="tabs" id="home-tabs" role="tablist"></div>
+        <a class="more" href="community.html"><span class="ko">더보기</span><span class="en">More</span></a>
+      </div>
+      <ul class="post-list" id="home-posts"></ul>
+    </div>
+    <div class="community-side">
+      <div class="block-head">
+        <h2><span class="ko">인기글</span><span class="en">Popular</span></h2>
+      </div>
+      <ol class="rank-list" id="home-popular"></ol>
     </div>
   </section>
 
-  <section class="section">
+  <section class="help">
     <div class="wrap">
-      <div class="section-head row">
-        <div>
-          <p class="eyebrow">Games</p>
-          <h2><span class="ko">게임</span><span class="en">Our Games</span></h2>
-        </div>
-        <a class="more" href="games.html"><span class="ko">전체 보기 →</span><span class="en">View all →</span></a>
+      <div class="help-search">
+        <h2><span class="ko">무엇을 도와드릴까요?</span><span class="en">How can we help?</span></h2>
+        <form action="support.html" class="search-field">
+          <input type="search" name="q" aria-label="도움말 검색 Search help" data-ph-ko="궁금한 내용을 검색해 보세요" data-ph-en="Search help articles" placeholder="궁금한 내용을 검색해 보세요">
+          <button type="submit" aria-label="검색 Search"><svg class="icon"><use href="img/icons.svg#search"/></svg></button>
+        </form>
       </div>
-      <div class="game-card">
-        <img class="mark" src="img/mark.svg" alt="">
-        <div>
-          <span class="badge">Coming Soon</span>
-          <h3><span class="ko">첫 게임을 준비하고 있습니다</span><span class="en">Our first game is in development</span></h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="contact-card">
-        <p class="eyebrow">Support</p>
-        <h2><span class="ko">고객지원</span><span class="en">Support</span></h2>
-        <p class="ko">게임 이용, 결제, 계정 삭제 등 모든 문의는 고객지원 페이지에서 안내합니다.</p>
-        <p class="en">Find help with games, purchases, account deletion and more on our support page.</p>
-        <a class="btn btn-white" href="support.html"><span class="ko">고객지원 바로가기</span><span class="en">Go to Support</span></a>
+      <div class="help-links">
+        <a href="support.html"><svg class="icon"><use href="img/icons.svg#faq"/></svg><b><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></b></a>
+        <a href="support.html#ask"><svg class="icon"><use href="img/icons.svg#ask"/></svg><b><span class="ko">1:1 문의</span><span class="en">Contact us</span></b></a>
+        <a href="mypage.html#inquiries"><svg class="icon"><use href="img/icons.svg#list"/></svg><b><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></b></a>
       </div>
     </div>
   </section>

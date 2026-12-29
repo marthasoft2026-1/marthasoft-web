@@ -1,0 +1,14 @@
+<!--meta title_ko="글쓰기 - 마르다소프트" title_en="Write - MarthaSoft" desc="마르다소프트 커뮤니티 글쓰기. Write a post." nav="community" js="write"-->
+<main id="main" class="wrap page narrow-page">
+  <div class="page-head"><h1 id="heading"><span class="ko">글쓰기</span><span class="en">Write a post</span></h1></div>
+  <form class="write-form" id="form" hidden>
+    <div class="write-row">
+      <select class="select" name="board" aria-label="게시판 Board"></select>
+      <select class="select" name="game_id" aria-label="게임·앱 Game"></select>
+    </div>
+    <div class="field"><input class="title-input" name="title" maxlength="80" autocomplete="off" aria-label="제목 Title" data-ph-ko="제목" data-ph-en="Title" placeholder="제목"></div>
+    <div class="field"><div id="editor"></div></div>
+    <p class="form-error" role="alert"></p>
+    <div class="form-btns"><a class="btn btn-line" id="cancel" href="community.html"><span class="ko">취소</span><span class="en">Cancel</span></a><button class="btn btn-primary" type="submit"><span class="ko">등록</span><span class="en">Post</span></button></div>
+  </form>
+</main>
