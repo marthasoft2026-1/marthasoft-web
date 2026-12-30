@@ -16,6 +16,7 @@ const MSG = {
   not_allowed: ['', '권한이 없습니다.', 'Not allowed.'],
   nickname_taken: ['nickname', '이미 쓰고 있는 닉네임입니다.', 'This nickname is taken.'],
   nickname_bad: ['nickname', '쓸 수 없는 닉네임입니다.', 'This nickname cannot be used.'],
+  game_not_found: ['', '게임·앱을 찾을 수 없습니다.', 'Game or app not found.'],
   already_reported: ['', '이미 신고했습니다.', 'You have already reported this.'],
   invalid_credentials: ['', '이메일 또는 비밀번호가 맞지 않습니다.', 'Wrong email or password.'],
   email_not_confirmed: ['', '이메일 인증을 마치지 않았습니다. 회원가입을 다시 진행해 주세요.', 'This email is not verified. Please sign up again.'],
@@ -53,8 +54,8 @@ async function dropPics(before, after, owner) { // 글에서 빠진 사진 파�
 
 // ---- 운영자가 올리는 자료
 const table = (name, order) => ({
-  list: async ({ all = false } = {}) => {
-    let q = sb.from(name).select('*'); if (!all) q = q.eq('published', true);
+  list: async ({ all = false, game } = {}) => {
+    let q = sb.from(name).select('*'); if (!all) q = q.eq('published', true); if (game !== undefined) q = q.eq('game_id', game);
     for (const [col, ascending] of order) q = q.order(col, { ascending });
     return ids(await ok(q));
   },
@@ -115,12 +116,12 @@ export const api = {
   async deleteMe() { await call('delete_me'); await sb.auth.signOut({ scope: 'local' }); },
 
   games: table('games', bySort), banners: table('banners', bySort), faqs: table('faqs', bySort),
-  news: table('news', [['pinned', false], ['created_at', false]]),
+  news: table('news', [['pinned', false], ['created_at', false]]), notes: table('notes', [['created_at', false]]),
 
   // ---- 커뮤니티
   posts: ({ board = '', game = '', q = '', sort = 'new', page = 1, size = 20, mine = false } = {}) =>
     call('list_posts', { p_board: board, p_game: game, p_q: q, p_sort: sort, p_page: page, p_size: size, p_mine: mine }),
-  popular: (size = 5) => call('popular_posts', { p_size: size }),
+  popular: (game, size = 5) => call('popular_posts', { p_game: game, p_size: size }),
   post: async (id, { view = false } = {}) => (isNum(id) ? call('get_post', { p_id: id, p_view: view }) : null),
   async savePost({ id, board, game_id, title, body }) {
     const old = id ? await call('get_post', { p_id: id }) : null;

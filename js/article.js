@@ -1,0 +1,22 @@
+// 공지사항과 개발자 노트가 함께 쓰는 화면: 목록과 글 하나
+import { api } from './api.js';
+import { $, t, tt, day, empty, pager, param, cleanHtml, setTitle } from './ui.js';
+
+const SIZE = 15;
+// name: [한국어, 영어], none: 글이 없을 때 문구, href: 주소에 붙일 값 → 주소
+export function articles(list, { name, none, href }) {
+  const main = $('#main'), id = param('id'), page = Math.max(1, +param('page') || 1), home = href({});
+  const row = n => `<li><a href="${href({ id: n.id })}"><span>${n.pinned ? `<i class="pin">${t('중요', 'Pinned')}</i>` : ''}${tt(n, 'title')}</span><time>${day(n.created_at)}</time></a></li>`;
+  if (!id) {
+    main.innerHTML = `<div class="page-head"><h1>${t(...name)}</h1></div>
+      <ul class="news-rows">${list.slice((page - 1) * SIZE, page * SIZE).map(row).join('') || `<li>${empty(...none)}</li>`}</ul>${pager(list.length, page, SIZE, p => href({ page: p }))}`;
+    return;
+  }
+  const i = list.findIndex(n => n.id === id), n = list[i];
+  if (!n) { main.innerHTML = empty('글을 찾을 수 없습니다.', 'Not found.', `<a class="btn btn-line" href="${home}">${t('목록으로', 'Back to list')}</a>`); return; }
+  setTitle(n.title, n.title_en);
+  main.innerHTML = `<article class="article"><header><p class="crumb"><a href="${home}">${t(...name)}</a></p><h1>${tt(n, 'title')}</h1><p class="by"><span>${day(n.created_at)}</span></p></header>
+    <div class="prose${n.body_en ? ' ko' : ''}">${cleanHtml(n.body, api.imageOk)}</div>${n.body_en ? `<div class="prose en">${cleanHtml(n.body_en, api.imageOk)}</div>` : ''}
+    <footer><a class="btn btn-line btn-sm" href="${home}">${t('목록', 'List')}</a></footer></article>
+    <ul class="news-rows near">${[list[i - 1], list[i + 1]].filter(Boolean).map(row).join('')}</ul>`;
+}

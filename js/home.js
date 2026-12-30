@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import './shell.js';
-import { $, $$, t, tt, esc, icon, day, empty, postRow, safeHref, showError, BOARDS } from './ui.js';
-import { gameCard, gameTags, rankRows } from './parts.js';
+import { $, t, tt, esc, icon, day, empty, safeHref, showError } from './ui.js';
+import { gameCard, gameTags } from './parts.js';
 
 const lines = (row, key) => tt(row, key).replaceAll('\n', '<br>');
 
@@ -50,10 +50,9 @@ function banner(list) {
   run(true);
 }
 
-// 등록한 게임이 하나면 크게, 둘 이상이면 카드 목록으로
-function games(list) {
-  const el = $('#home-games');
-  if (list.length !== 1) { el.innerHTML = list.length ? `<div class="game-grid">${list.slice(0, 6).map(gameCard).join('')}</div>` : empty('등록된 게임이 없습니다.', 'No games yet.'); return; }
+// 하나면 크게, 둘 이상이면 카드 목록으로
+function shelf(el, list, none) {
+  if (list.length !== 1) { el.innerHTML = list.length ? `<div class="game-grid">${list.slice(0, 6).map(gameCard).join('')}</div>` : none; return; }
   const g = list[0];
   el.innerHTML = `
     <a class="feature" href="game.html?id=${esc(g.id)}" style="--tint:${esc(g.color)}">
@@ -68,23 +67,12 @@ function games(list) {
     </a>`;
 }
 
-async function posts(board) {
-  const { rows } = await api.posts({ board, size: 8 });
-  $('#home-posts').innerHTML = rows.length ? rows.map(postRow).join('') : `<li>${empty('아직 글이 없습니다.', 'No posts yet.')}</li>`;
-}
-
-$('#home-tabs').innerHTML = [['', ['전체', 'All']], ...Object.entries(BOARDS)].map(([k, n], i) => `<button type="button" data-board="${k}" aria-pressed="${!i}">${t(...n)}</button>`).join('');
-$('#home-tabs').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  $$('#home-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  posts(b.dataset.board).catch(showError);
-});
-
 // 한 칸이 실패해도 나머지는 보이게 따로 불러온다
 api.banners.list().then(banner).catch(showError);
-api.games.list().then(games).catch(showError);
-posts('').catch(showError);
+api.games.list().then(list => {
+  shelf($('#home-games'), list.filter(g => g.kind === 'game'), empty('등록된 게임이 없습니다.', 'No games yet.'));
+  shelf($('#home-apps'), list.filter(g => g.kind === 'app'), empty('등록된 앱이 없습니다.', 'No apps yet.'));
+}).catch(showError);
 api.news.list().then(n => { $('#home-news').innerHTML = n.length
-  ? n.slice(0, 4).map(x => `<li><a href="news.html?id=${esc(x.id)}"><span>${tt(x, 'title')}</span><time>${day(x.created_at).slice(5)}</time></a></li>`).join('')
+  ? n.slice(0, 8).map(x => `<li><a href="news.html?id=${esc(x.id)}"><span>${tt(x, 'title')}</span><time>${day(x.created_at).slice(5)}</time></a></li>`).join('')
   : `<li>${empty('등록된 공지사항이 없습니다.', 'No announcements yet.')}</li>`; }).catch(showError);
-api.popular(5).then(p => { $('#home-popular').innerHTML = rankRows(p); }).catch(showError);

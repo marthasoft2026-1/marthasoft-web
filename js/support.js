@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { me } from './shell.js';
 import { $, $$, t, tr, tt, esc, icon, empty, field, flash, loginUrl, onSubmit, options, param, cleanHtml, showError, InputError, INQUIRY } from './ui.js';
-import { imagePicker } from './parts.js';
+import { gameOptions, imagePicker } from './parts.js';
 
 const MAIL = 'marthasoft2026@gmail.com';
 let faqs = [], cat = '', q = param('q');
@@ -33,7 +33,7 @@ else {
   const games = await api.games.list().catch(() => []);
   box.innerHTML = `<form class="stack">
     <div class="two">${field(t('문의 분류', 'Category'), `<select class="select" name="category">${options(INQUIRY, '', tr('선택해 주세요', 'Choose one'))}</select>`)}
-    ${field(t('게임·앱', 'Game or app'), `<select class="select" name="game_id">${options(Object.fromEntries(games.map(g => [g.id, [g.name, g.name_en]])), '', tr('해당 없음', 'Not related'))}</select>`)}</div>
+    ${field(t('게임·앱', 'Game or app'), `<select class="select" name="game_id">${gameOptions(games, '', tr('해당 없음', 'Not related'))}</select>`)}</div>
     ${field(t('제목', 'Title'), '<input name="title" maxlength="80">')}
     ${field(t('내용', 'Message'), '<textarea name="body" rows="8" maxlength="3000"></textarea>', t('오류 신고는 기기 이름과 오류가 난 상황을 함께 적어 주세요.', 'For bugs, include your device and what happened.'))}
     <div class="field"><span class="field-label">${t('사진 (3장까지)', 'Photos (up to 3)')}</span><div id="pics"></div></div>

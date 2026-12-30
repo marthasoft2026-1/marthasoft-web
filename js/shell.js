@@ -24,10 +24,6 @@ const menu = () => `
 if (me?.nickname) {
   $('#account').innerHTML = `<button type="button" class="me" aria-expanded="false" aria-controls="me-menu">${avatar()}<span>${esc(me.nickname)}</span>${icon('down')}</button><div class="me-menu" id="me-menu" hidden>${menu()}</div>`;
   $('.nav-account').innerHTML = `<div class="nav-me">${avatar()}<b>${esc(me.nickname)}</b></div><div class="nav-me-links">${menu()}</div>`;
-  const card = $('#login-card');
-  if (card) card.innerHTML = `<div class="card-me">${avatar()}<span><b>${esc(me.nickname)}</b><small>${esc(me.email)}</small></span></div>
-    <a class="btn btn-primary btn-block" href="write.html">${t('글쓰기', 'Write a post')}</a>
-    <div class="login-links"><a href="mypage.html#posts">${t('내 글', 'My posts')}</a><a href="mypage.html#inquiries">${t('내 문의', 'My inquiries')}</a><button type="button" data-logout>${t('로그아웃', 'Log out')}</button></div>`;
 } else if (!['login.html', 'signup.html', 'reset.html'].includes(page)) {
   document.querySelectorAll('a[href="login.html"]').forEach(a => { a.href = loginUrl(); });
 }

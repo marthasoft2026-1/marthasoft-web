@@ -10,7 +10,7 @@ export const tt = (row, key) => t(row[key], row[key + '_en']);
 export const ph = (ko, en) => `data-ph-ko="${esc(ko)}" data-ph-en="${esc(en || ko)}" placeholder="${esc(tr(ko, en))}"`;
 export function setTitle(ko, en) {
   const r = document.documentElement;
-  r.dataset.titleKo = `${ko} - 마르다소프트`; r.dataset.titleEn = `${en || ko} - MarthaSoft`;
+  r.dataset.titleKo = `${ko} - 마르다소프트`; r.dataset.titleEn = `${en || ko} - 마르다소프트`;
   document.title = tr(r.dataset.titleKo, r.dataset.titleEn);
 }
 export const icon = id => `<svg class="icon" aria-hidden="true"><use href="img/icons.svg#${id}"/></svg>`;
@@ -51,12 +51,12 @@ export const loginUrl = () => link('login.html', { next: location.pathname.split
 // ---- 목록 조각
 export const empty = (ko, en, extra = '') => `<div class="empty">${t(ko, en)}${extra}</div>`;
 export const author = p => (p.author ? esc(p.author.nickname) : t('탈퇴한 회원', 'Deleted user'));
-export const postRow = p => `
+// mine: 내 글 목록에서는 작성자 대신 게임·앱 이름을 보여 준다
+export const postRow = (p, mine) => `
   <li><a href="post.html?id=${encodeURIComponent(p.id)}">
     <span class="p-board b-${esc(p.board)}">${t(...(BOARDS[p.board] || [p.board]))}</span>
     <span class="p-title"><span class="p-text">${esc(p.title)}</span>${p.has_image ? icon('image') : ''}${p.comment_count ? `<em>${p.comment_count}</em>` : ''}</span>
-    <span class="p-game">${p.game ? tt(p.game, 'name') : ''}</span>
-    <span class="p-author">${author(p)}</span>
+    <span class="p-author">${mine ? (p.game ? tt(p.game, 'name') : '') : author(p)}</span>
     <span class="p-num p-view">${p.view_count}</span>
     <span class="p-num p-like">${p.like_count}</span>
     <span class="p-time">${ago(p.created_at)}</span>

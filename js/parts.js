@@ -1,5 +1,21 @@
-// 여러 화면에 나오는 조각: 게임 카드, 인기글
-import { t, tt, esc, empty, icon, pickFiles, shrink, showError, InputError, PLATFORMS } from './ui.js';
+// 여러 화면에 나오는 조각: 게임 홈페이지 머리, 게임 카드, 인기글
+import { $, t, tr, tt, esc, empty, icon, link, options, pickFiles, shrink, showError, InputError, KINDS, PLATFORMS } from './ui.js';
+
+// 게임·앱 홈페이지의 머리(이름과 메뉴). 게임이 없거나 비공개면 안내를 보여 주고 false
+export function gameBar(g, now) {
+  const bar = $('#game-bar');
+  if (!g) { bar.remove(); $('#main').innerHTML = empty('게임·앱을 찾을 수 없습니다.', 'Not found.', `<a class="btn btn-line" href="./">${t('처음으로', 'Home')}</a>`); return false; }
+  const home = link('game.html', { id: g.id }), tabs = { home: [home, '홈', 'Home'], notes: [link('notes.html', { game: g.id }), '개발자 노트', 'Dev notes'], community: [link('community.html', { game: g.id }), '커뮤니티', 'Community'] };
+  bar.innerHTML = `<div class="wrap"><a class="game-bar-name" href="${home}"><img class="app-icon" src="${esc(g.icon)}" alt="" width="36" height="36"><b>${tt(g, 'name')}</b></a>
+    <nav>${Object.entries(tabs).map(([k, [href, ko, en]]) => `<a href="${href}"${k === now ? ' aria-current="page"' : ''}>${t(ko, en)}</a>`).join('')}</nav></div>`;
+  $(`[data-nav="${g.kind}s"]`).classList.add('active');
+  return true;
+}
+// 게임·앱 고르기: 게임과 앱을 나눠서 보여 준다
+export const gameOptions = (list, sel, first) => options({}, sel, first) + Object.entries(KINDS).map(([k, n]) => {
+  const of = list.filter(g => g.kind === k);
+  return of.length ? `<optgroup label="${esc(tr(...n))}">${options(Object.fromEntries(of.map(g => [g.id, [g.name, g.name_en]])), sel)}</optgroup>` : '';
+}).join('');
 
 export const gameTags = g => `<span class="tags">${g.genre ? `<i>${tt(g, 'genre')}</i>` : ''}${g.platforms.map(p => `<i>${esc(PLATFORMS[p] || p)}</i>`).join('')}</span>`;
 export const gameCard = g => `

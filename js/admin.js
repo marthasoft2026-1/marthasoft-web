@@ -2,7 +2,7 @@
 import { api } from './api.js';
 import { me, needLogin } from './shell.js';
 import { $, $$, esc, day, dateTime, editor, field, onSubmit, options, confirmBox, showError, toast, InputError, INQUIRY, KINDS, PLATFORMS, REASONS } from './ui.js';
-import { imagePicker } from './parts.js';
+import { gameOptions, imagePicker } from './parts.js';
 
 const view = $('#view');
 const none = s => `<div class="empty">${s}</div>`;
@@ -56,15 +56,17 @@ async function reports() {
   });
 }
 
-// ---- 게임·앱, 공지, 배너, FAQ: 목록과 입력 폼을 표 하나로 정의한다
+// ---- 게임, 앱, 개발자 노트, 공지, 배너, FAQ: 목록과 입력 폼을 표 하나로 정의한다
+let games = []; // 개발자 노트에서 고를 게임·앱
 const F = {
+  game: (f, v) => `<select class="select" name="${f.k}">${gameOptions(games, v, '골라 주세요')}</select>`,
   text: (f, v) => `<input name="${f.k}" value="${esc(v)}" maxlength="${f.max || 100}"${f.ro && v ? ' readonly' : ''}>`, url: (f, v) => `<input name="${f.k}" type="url" value="${esc(v)}" placeholder="https://">`,
   area: (f, v) => `<textarea name="${f.k}" rows="2" maxlength="300">${esc(v)}</textarea>`, num: (f, v) => `<input name="${f.k}" type="number" value="${esc(v ?? 0)}">`, color: (f, v) => `<input name="${f.k}" type="color" value="${esc(v || '#edf2fa')}">`,
   select: (f, v) => `<select class="select" name="${f.k}">${options(f.of, v)}</select>`,
 };
 const common = [{ k: 'sort', n: '순서 (작은 수가 먼저)', t: 'num' }, { k: 'published', n: '공개', t: 'bool', on: true }];
 const TABLES = {
-  games: { name: '게임·앱', title: g => g.name, sub: g => `${KINDS[g.kind][0]} · ${g.platforms.map(p => PLATFORMS[p]).join(', ')}`, img: g => g.icon, fields: [
+  games: { name: '게임', kind: 'game', title: g => g.name, sub: g => g.platforms.map(p => PLATFORMS[p]).join(', '), warn: '개발자 노트가 함께 삭제되고, 이 게임·앱의 커뮤니티 글도 볼 수 없게 됩니다. ', img: g => g.icon, fields: [
     { k: 'id', n: '주소 이름', t: 'text', ro: true, req: /^[a-z0-9-]{2,40}$/, err: '영문 소문자, 숫자, - 로 2~40자를 적어 주세요.', help: '영문 소문자·숫자·- 만. 저장한 뒤에는 바꿀 수 없습니다. 예: dominosaurus', wide: true },
     { k: 'kind', n: '분류', t: 'select', of: KINDS }, { k: 'platforms', n: '플랫폼', t: 'checks', of: PLATFORMS },
     { k: 'name', n: '이름', t: 'text', req: true }, { k: 'name_en', n: '이름 (영문)', t: 'text' }, { k: 'genre', n: '장르', t: 'text', max: 20 }, { k: 'genre_en', n: '장르 (영문)', t: 'text', max: 30 },
@@ -72,6 +74,9 @@ const TABLES = {
     { k: 'icon', n: '아이콘 (정사각형)', t: 'image', req: true }, { k: 'cover', n: '대표 그림 (가로형)', t: 'image' }, { k: 'shots', n: '스크린샷 (8장까지)', t: 'images', max: 8, wide: true },
     { k: 'url_google', n: 'Google Play 주소', t: 'url' }, { k: 'url_apple', n: 'App Store 주소', t: 'url' }, { k: 'url_web', n: '웹 주소', t: 'url' }, { k: 'color', n: '배경색', t: 'color' },
     { k: 'body', n: '소개 글', t: 'html', wide: true }, { k: 'body_en', n: '소개 글 (영문)', t: 'html', wide: true }, ...common] },
+  notes: { name: '개발자 노트', title: n => n.title, sub: n => `${games.find(g => g.id === n.game_id)?.name || ''} · ${day(n.created_at)}`, fields: [
+    { k: 'game_id', n: '게임·앱', t: 'game', req: true, wide: true, err: '게임이나 앱을 골라 주세요.' }, { k: 'title', n: '제목', t: 'text', req: true, wide: true }, { k: 'body', n: '내용', t: 'html', req: true, wide: true },
+    { k: 'title_en', n: '제목 (영문)', t: 'text', wide: true }, { k: 'body_en', n: '내용 (영문)', t: 'html', wide: true }, common[1]] },
   news: { name: '공지사항', title: n => n.title, sub: n => day(n.created_at) + (n.pinned ? ' · 중요' : ''), fields: [
     { k: 'title', n: '제목', t: 'text', req: true, wide: true }, { k: 'body', n: '내용', t: 'html', req: true, wide: true }, { k: 'title_en', n: '제목 (영문)', t: 'text', wide: true }, { k: 'body_en', n: '내용 (영문)', t: 'html', wide: true },
     { k: 'pinned', n: '중요 (맨 위에 고정)', t: 'bool' }, common[1]] },
@@ -84,13 +89,18 @@ const TABLES = {
     { k: 'category', n: '분류', t: 'select', of: INQUIRY, wide: true }, { k: 'question', n: '질문', t: 'text', req: true, wide: true }, { k: 'answer', n: '답변', t: 'html', req: true, wide: true },
     { k: 'question_en', n: '질문 (영문)', t: 'text', wide: true }, { k: 'answer_en', n: '답변 (영문)', t: 'html', wide: true }, ...common] },
 };
+TABLES.apps = { ...TABLES.games, name: '앱', kind: 'app' }; // 게임과 앱은 같은 표에 있고 분류만 다르다
+async function open(key) {
+  const T = TABLES[key]; if (key === 'notes') games = await api.games.list({ all: true });
+  return [T, api[T.kind ? 'games' : key]];
+}
 async function table(key) {
-  const T = TABLES[key], list = await api[key].list({ all: true });
+  const [T, store] = await open(key), list = (await store.list({ all: true })).filter(r => !T.kind || r.kind === T.kind);
   view.innerHTML = `<div class="block-head"><h1>${T.name}</h1><a class="btn btn-primary btn-sm" href="#${key}-new">새로 등록</a></div>
     <ul class="rows">${list.map(r => `<li><a href="#${key}-${encodeURIComponent(r.id)}">${T.img ? `<img src="${esc(T.img(r))}" alt="">` : ''}<span><b>${esc(T.title(r))}</b><small>${esc(T.sub(r))}</small></span>${r.published ? '' : '<i class="st-off">비공개</i>'}</a></li>`).join('') || `<li>${none('등록한 것이 없습니다.')}</li>`}</ul>`;
 }
 async function form(key, id) {
-  const T = TABLES[key], isNew = id === 'new', row = isNew ? {} : await api[key].get(id);
+  const [T, store] = await open(key), isNew = id === 'new', row = isNew ? { kind: T.kind } : await store.get(id);
   if (!row) { location.hash = key; return; }
   const cell = f => {
     const v = row[f.k];
@@ -116,16 +126,16 @@ async function form(key, id) {
       if (x.req && (!val || (x.req instanceof RegExp && !x.req.test(val)))) throw new InputError(x.k, x.err || `${x.n}을(를) 채워 주세요.`);
       out[x.k] = val;
     }
-    if (isNew && out.id && await api[key].get(out.id)) throw new InputError('id', '이미 쓰고 있는 주소 이름입니다.');
-    await api[key].save(out); toast('저장했습니다.'); location.hash = key;
+    if (isNew && out.id && await store.get(out.id)) throw new InputError('id', '이미 쓰고 있는 주소 이름입니다.');
+    await store.save(out); toast('저장했습니다.'); location.hash = T.kind ? out.kind + 's' : key;
   });
   $('#remove')?.addEventListener('click', async () => {
-    if (!await confirmBox(['삭제할까요?'], ['되돌릴 수 없습니다. 잠시 숨기려면 공개를 꺼 주세요.'], ['삭제'], true)) return;
-    try { await api[key].remove(row.id); toast('삭제했습니다.'); location.hash = key; } catch (e) { showError(e); }
+    if (!await confirmBox(['삭제할까요?'], [`${T.warn || ''}되돌릴 수 없습니다. 잠시 숨기려면 공개를 꺼 주세요.`], ['삭제'], true)) return;
+    try { await store.remove(row.id); toast('삭제했습니다.'); location.hash = key; } catch (e) { showError(e); }
   });
 }
 
-const MENU = { stats: '운영 통계', inquiries: '문의', reports: '신고', games: '게임·앱', news: '공지사항', banners: '메인 배너', faqs: '자주 묻는 질문' };
+const MENU = { stats: '운영 통계', inquiries: '문의', reports: '신고', games: '게임', apps: '앱', notes: '개발자 노트', news: '공지사항', banners: '메인 배너', faqs: '자주 묻는 질문' };
 function route() {
   const h = location.hash.slice(1), i = h.indexOf('-'), k = i < 0 ? h : h.slice(0, i), sub = i < 0 ? '' : decodeURIComponent(h.slice(i + 1)), key = MENU[k] ? k : 'stats';
   $('#side').innerHTML = Object.entries(MENU).map(([x, n]) => `<a href="#${x}"${x === key ? ' aria-current="page"' : ''}>${n}</a>`).join('');

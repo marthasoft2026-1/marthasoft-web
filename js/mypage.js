@@ -27,7 +27,7 @@ function profile() {
 
 async function posts() {
   const { rows, total } = await api.posts({ mine: true, page, size: 15 });
-  view.innerHTML = `<h1>${t('내 글', 'My posts')} <em>${total}</em></h1><ul class="post-list compact">${rows.map(postRow).join('') || `<li>${empty('작성한 글이 없습니다.', 'You have no posts yet.', `<a class="btn btn-line" href="write.html">${t('글쓰기', 'Write a post')}</a>`)}</li>`}</ul>${pager(total, page, 15, n => '#posts-' + n)}`;
+  view.innerHTML = `<h1>${t('내 글', 'My posts')} <em>${total}</em></h1><ul class="post-list">${rows.map(p => postRow(p, true)).join('') || `<li>${empty('작성한 글이 없습니다.', 'You have no posts yet.')}</li>`}</ul>${pager(total, page, 15, n => '#posts-' + n)}`;
 }
 
 async function inquiries() {
@@ -35,7 +35,7 @@ async function inquiries() {
   view.innerHTML = `<div class="block-head"><h1>${t('내 문의', 'My inquiries')} <em>${list.length}</em></h1><a class="btn btn-primary btn-sm" href="support.html#ask">${t('문의하기', 'Contact us')}</a></div>
     <div class="faq">${list.map(q => `<details><summary><i class="st-${q.status}">${q.status === 'done' ? t('답변 완료', 'Answered') : t('답변 대기', 'Waiting')}</i><span>${esc(q.title)}</span><time>${day(q.created_at)}</time></summary>
       <div class="qna"><p class="q-meta">${t(...(INQUIRY[q.category] || INQUIRY.etc))}${q.game ? ' · ' + tt(q.game, 'name') : ''}</p><p class="pre">${esc(q.body)}</p>${q.images.length ? `<div class="q-pics">${q.images.filter(api.imageOk).map(s => `<img src="${esc(s)}" alt="">`).join('')}</div>` : ''}
-      ${q.answer ? `<div class="answer"><b>${t('마르다소프트 답변', 'Reply from MarthaSoft')}</b><time>${dateTime(q.answered_at)}</time><p class="pre">${esc(q.answer)}</p></div>` : ''}</div></details>`).join('') || empty('문의 내역이 없습니다.', 'You have no inquiries.')}</div>`;
+      ${q.answer ? `<div class="answer"><b>${t('마르다소프트 답변', 'Reply from 마르다소프트')}</b><time>${dateTime(q.answered_at)}</time><p class="pre">${esc(q.answer)}</p></div>` : ''}</div></details>`).join('') || empty('문의 내역이 없습니다.', 'You have no inquiries.')}</div>`;
 }
 
 function route() {
