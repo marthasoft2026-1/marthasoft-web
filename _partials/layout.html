@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://ncevytulddxingxeprmj.supabase.co; connect-src 'self' https://ncevytulddxingxeprmj.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{TITLE_KO}}</title>
 <meta name="description" content="{{DESC}}">
 <meta property="og:title" content="{{TITLE_EN}}">
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:image" content="https://marthasoft.kr/img/og.png">
 <meta property="og:url" content="https://marthasoft.kr/{{URL}}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#273068">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -24,24 +24,16 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/mark.svg" alt="마르다소프트" height="36"></a>
-    <nav class="nav" id="site-nav">
-      <div class="nav-account">
-        <a class="btn btn-primary" href="login.html"><span class="ko">로그인</span><span class="en">Log in</span></a>
-        <a class="btn btn-line" href="signup.html"><span class="ko">회원가입</span><span class="en">Sign up</span></a>
-      </div>
-      <a href="games.html" data-nav="games"><span class="ko">게임</span><span class="en">Games</span></a>
-      <a href="apps.html" data-nav="apps"><span class="ko">앱</span><span class="en">Apps</span></a>
-      <a href="news.html" data-nav="news"><span class="ko">공지사항</span><span class="en">News</span></a>
-      <a href="support.html" data-nav="support"><span class="ko">고객센터</span><span class="en">Support</span></a>
+    <a class="brand" href="./"><img src="img/mark-white.svg" alt="마르다소프트" height="46"></a>
+    <nav class="nav" aria-label="메뉴 Menu">
+      {{NAV}}
     </nav>
     <div class="header-tools">
       <button class="lang-btn" type="button" aria-label="언어 Language"><span class="ko">KR</span><span class="en">EN</span></button>
       <div class="account" id="account">
         <a class="account-join" href="signup.html"><span class="ko">회원가입</span><span class="en">Sign up</span></a>
-        <a class="btn btn-primary btn-sm" href="login.html"><span class="ko">로그인</span><span class="en">Log in</span></a>
+        <a class="btn btn-yellow" href="login.html"><span class="ko">로그인</span><span class="en">Log in</span></a>
       </div>
-      <button class="menu-btn" type="button" aria-label="메뉴 Menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -56,20 +48,25 @@
       <a href="privacy.html"><b><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></b></a>
       <a href="support.html"><span class="ko">고객센터</span><span class="en">Support</span></a>
     </nav>
-    <div class="footer-body">
-      <img src="img/logo.svg" alt="마르다소프트" height="44">
+    <img class="footer-logo" src="img/logo.svg" alt="마르다소프트" height="38">
+    <div>
       <div class="footer-info ko">
         <p>상호 마르다소프트<i></i>사업자등록번호 207-41-03858</p>
-        <p>주소 경기도 광주시 포은대로 718-16 1층<i></i>이메일 <a href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a></p>
+        <p><span>주소 경기도 광주시 포은대로 718-16 1층</span><i></i><span>이메일 <a href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a></span></p>
       </div>
       <div class="footer-info en">
         <p>마르다소프트<i></i>Business Registration No. 207-41-03858</p>
-        <p>1F, 718-16 Poeun-daero, Gwangju-si, Gyeonggi-do, Republic of Korea<i></i><a href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a></p>
+        <p><span>1F, 718-16 Poeun-daero, Gwangju-si, Gyeonggi-do, Republic of Korea</span><i></i><span><a href="mailto:marthasoft2026@gmail.com">marthasoft2026@gmail.com</a></span></p>
       </div>
-      <p class="copyright">© 2026 마르다소프트. All rights reserved.</p>
+      <p>© 2026 마르다소프트. All rights reserved.</p>
     </div>
   </div>
 </footer>
+
+<nav class="dock" aria-label="메뉴 Menu">
+      <a href="./" data-nav="home"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#home"/></svg><span class="ko">홈</span><span class="en">Home</span></a>
+      {{NAV}}
+</nav>
 
 </body>
 </html>

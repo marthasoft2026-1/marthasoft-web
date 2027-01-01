@@ -1,49 +1,39 @@
-<!--meta title_ko="마르다소프트" title_en="마르다소프트" desc="마르다소프트의 게임과 앱, 공지사항, 고객센터. Games, apps, news and support." nav="" js="home"-->
+<!--meta title_ko="마르다소프트" title_en="마르다소프트" desc="마르다소프트의 게임과 앱, 공지사항, 고객센터. Games, apps, news and support." nav="home" js="home"-->
 <main id="main" class="home">
   <h1 class="sr-only">마르다소프트</h1>
 
-  <div class="wrap top-grid">
-    <section class="banner" id="banner" aria-roledescription="carousel" aria-label="배너 Banners"></section>
+  <section class="stage" id="banner" aria-roledescription="carousel" aria-label="배너 Banners"><div class="peek"><div class="slides"></div></div></section>
 
-    <section class="notice-card">
-      <div class="card-head">
-        <h2><span class="ko">공지사항</span><span class="en">News</span></h2>
-        <a class="more" href="news.html"><span class="ko">더보기</span><span class="en">More</span></a>
-      </div>
-      <ul id="home-news" class="notice-list"></ul>
-    </section>
-  </div>
+  <div class="wrap">
+    <nav class="panel quick" aria-label="바로 가기 Shortcuts">
+      <a href="games.html"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#game"/></svg></i><span class="ko">게임</span><span class="en">Games</span></a>
+      <a href="apps.html"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#apps"/></svg></i><span class="ko">앱</span><span class="en">Apps</span></a>
+      <a href="news.html"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#news"/></svg></i><span class="ko">공지사항</span><span class="en">News</span></a>
+      <a href="support.html"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#faq"/></svg></i><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></a>
+      <a href="support.html#ask"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#ask"/></svg></i><span class="ko">1:1 문의</span><span class="en">Contact us</span></a>
+      <a href="mypage.html#inquiries"><i><svg class="icon" aria-hidden="true"><use href="img/icons.svg#list"/></svg></i><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></a>
+    </nav>
 
-  <section class="wrap block">
-    <div class="block-head">
-      <h2><span class="ko">게임</span><span class="en">Games</span></h2>
-      <a class="more" href="games.html"><span class="ko">전체 보기</span><span class="en">View all</span></a>
-    </div>
-    <div id="home-games"></div>
-  </section>
-
-  <section class="wrap block">
-    <div class="block-head">
-      <h2><span class="ko">앱</span><span class="en">Apps</span></h2>
-      <a class="more" href="apps.html"><span class="ko">전체 보기</span><span class="en">View all</span></a>
-    </div>
-    <div id="home-apps"></div>
-  </section>
-
-  <section class="help">
-    <div class="wrap">
-      <div class="help-search">
-        <h2><span class="ko">무엇을 도와드릴까요?</span><span class="en">How can we help?</span></h2>
+    <div class="cols home-cols">
+      <section class="panel">
+        <div class="panel-head"><h2><span class="ko">게임</span><span class="en">Games</span></h2><a class="more" href="games.html"><span class="ko">전체 보기</span><span class="en">View all</span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></div>
+        <div id="home-games"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2><span class="ko">공지사항</span><span class="en">News</span></h2><a class="more" href="news.html"><span class="ko">전체 보기</span><span class="en">View all</span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></div>
+        <ul class="news-rows" id="home-news"></ul>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2><span class="ko">앱</span><span class="en">Apps</span></h2><a class="more" href="apps.html"><span class="ko">전체 보기</span><span class="en">View all</span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></div>
+        <div id="home-apps"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2><span class="ko">무엇을 도와드릴까요?</span><span class="en">How can we help?</span></h2></div>
         <form action="support.html" class="search-field">
           <input type="search" name="q" aria-label="도움말 검색 Search help" data-ph-ko="궁금한 내용을 검색해 보세요" data-ph-en="Search help articles" placeholder="궁금한 내용을 검색해 보세요">
-          <button type="submit" aria-label="검색 Search"><svg class="icon"><use href="img/icons.svg#search"/></svg></button>
+          <button type="submit" aria-label="검색 Search"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#search"/></svg></button>
         </form>
-      </div>
-      <div class="help-links">
-        <a href="support.html"><svg class="icon"><use href="img/icons.svg#faq"/></svg><b><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></b></a>
-        <a href="support.html#ask"><svg class="icon"><use href="img/icons.svg#ask"/></svg><b><span class="ko">1:1 문의</span><span class="en">Contact us</span></b></a>
-        <a href="mypage.html#inquiries"><svg class="icon"><use href="img/icons.svg#list"/></svg><b><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></b></a>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 </main>

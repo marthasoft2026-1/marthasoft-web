@@ -51,16 +51,6 @@ export const loginUrl = () => link('login.html', { next: location.pathname.split
 // ---- 목록 조각
 export const empty = (ko, en, extra = '') => `<div class="empty">${t(ko, en)}${extra}</div>`;
 export const author = p => (p.author ? esc(p.author.nickname) : t('탈퇴한 회원', 'Deleted user'));
-// mine: 내 글 목록에서는 작성자 대신 게임·앱 이름을 보여 준다
-export const postRow = (p, mine) => `
-  <li><a href="post.html?id=${encodeURIComponent(p.id)}">
-    <span class="p-board b-${esc(p.board)}">${t(...(BOARDS[p.board] || [p.board]))}</span>
-    <span class="p-title"><span class="p-text">${esc(p.title)}</span>${p.has_image ? icon('image') : ''}${p.comment_count ? `<em>${p.comment_count}</em>` : ''}</span>
-    <span class="p-author">${mine ? (p.game ? tt(p.game, 'name') : '') : author(p)}</span>
-    <span class="p-num p-view">${p.view_count}</span>
-    <span class="p-num p-like">${p.like_count}</span>
-    <span class="p-time">${ago(p.created_at)}</span>
-  </a></li>`;
 export function pager(total, page, size, href) {
   const last = Math.max(1, Math.ceil(total / size)); if (last < 2) return '';
   const from = Math.max(1, Math.min(page - 2, last - 4)), to = Math.min(last, from + 4);
@@ -152,6 +142,7 @@ export async function shrink(file, max = 1600) {
   const make = (type, q) => new Promise(r => c.toBlob(r, type, q)), webp = await make('image/webp', .85);
   return webp?.type === 'image/webp' ? webp : make(file.type === 'image/png' && c.width * c.height < 1e6 ? 'image/png' : 'image/jpeg', .85); // 사파리는 webp 로 못 줄인다
 }
+export const smallName = path => path.replace(/(\.\w+)$/, '_s$1'); // 목록에 쓰는 작은 그림의 이름
 export const pickFiles = (multiple = true) => new Promise(res => {
   const i = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', multiple });
   i.onchange = () => res([...i.files]); i.oncancel = () => res([]); i.click();

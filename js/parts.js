@@ -1,30 +1,54 @@
-// 여러 화면에 나오는 조각: 게임 홈페이지 머리, 게임 카드, 인기글
-import { $, t, tr, tt, esc, empty, icon, link, options, pickFiles, shrink, showError, InputError, KINDS, PLATFORMS } from './ui.js';
+// 여러 화면에 나오는 조각: 칸 제목, 게임 홈페이지 머리, 게임 칸, 글 줄
+import { api } from './api.js';
+import { $, t, tr, tt, ago, author, esc, empty, icon, link, options, pickFiles, shrink, showError, smallName, cleanHtml, InputError, BOARDS, KINDS, PLATFORMS } from './ui.js';
 
-// 게임·앱 홈페이지의 머리(이름과 메뉴). 게임이 없거나 비공개면 안내를 보여 주고 false
+export const panelHead = (ko, en, href) => `<div class="panel-head"><h2>${t(ko, en)}</h2>${href ? `<a class="more" href="${esc(href)}">${t('더보기', 'More')}${icon('next')}</a>` : ''}</div>`;
+// 운영자나 회원이 쓴 글: 영어 글이 따로 있으면 언어에 따라 바꿔 보여 준다
+export const prose = (row, key) => { const en = row[key + '_en'], box = (html, lang) => `<div class="prose${lang}">${cleanHtml(html, api.imageOk)}</div>`; return en ? box(row[key], ' ko') + box(en, ' en') : box(row[key], ''); };
+
+// ---- 게임·앱 홈페이지
+const places = g => ({ home: ['home', link('game.html', { id: g.id }), ['홈', 'Home']], notes: ['note', link('notes.html', { game: g.id }), ['개발자 노트', 'Dev notes']], community: ['ask', link('community.html', { game: g.id }), ['커뮤니티', 'Community']] });
+const STORES = [['url_google', 'play', ['Google Play']], ['url_apple', 'down', ['App Store']], ['url_web', 'web', ['바로 가기', 'Open']]];
+const appIcon = (g, size) => `<img class="app-icon" src="${esc(g.icon)}" alt="" width="${size}" height="${size}">`;
+export const gameTags = g => `<span class="tags">${g.genre ? `<i>${tt(g, 'genre')}</i>` : ''}${(g.platforms || []).map(p => `<i>${esc(PLATFORMS[p] || p)}</i>`).join('')}</span>`;
+
+// 머리(이름과 메뉴). 첫 화면(home)에서는 크게, 나머지 화면에서는 작게. 게임이 없거나 비공개면 안내를 보여 주고 false
 export function gameBar(g, now) {
   const bar = $('#game-bar');
-  if (!g) { bar.remove(); $('#main').innerHTML = empty('게임·앱을 찾을 수 없습니다.', 'Not found.', `<a class="btn btn-line" href="./">${t('처음으로', 'Home')}</a>`); return false; }
-  const home = link('game.html', { id: g.id }), tabs = { home: [home, '홈', 'Home'], notes: [link('notes.html', { game: g.id }), '개발자 노트', 'Dev notes'], community: [link('community.html', { game: g.id }), '커뮤니티', 'Community'] };
-  bar.innerHTML = `<div class="wrap"><a class="game-bar-name" href="${home}"><img class="app-icon" src="${esc(g.icon)}" alt="" width="36" height="36"><b>${tt(g, 'name')}</b></a>
-    <nav>${Object.entries(tabs).map(([k, [href, ko, en]]) => `<a href="${href}"${k === now ? ' aria-current="page"' : ''}>${t(ko, en)}</a>`).join('')}</nav></div>`;
-  $(`[data-nav="${g.kind}s"]`).classList.add('active');
+  if (!g) { bar.remove(); $('#main').innerHTML = `<section class="panel">${empty('게임·앱을 찾을 수 없습니다.', 'Not found.', `<a class="btn btn-line" href="./">${t('처음으로', 'Home')}</a>`)}</section>`; return false; }
+  const all = places(g), cover = g.cover ? `<img class="game-hero-bg" src="${esc(g.cover)}" alt="">` : '';
+  const stores = STORES.filter(([k]) => /^https?:/.test(g[k] || '')).map(([k, i, n], x) => `<a class="btn ${x ? 'btn-line' : 'btn-yellow'}" href="${esc(g[k])}" target="_blank" rel="noopener">${icon(i)}${t(...n)}</a>`).join('');
+  bar.innerHTML = (now === 'home'
+    ? `<section class="game-hero">${cover}<div class="wrap">${appIcon(g, 132)}<div><h1>${tt(g, 'name')}</h1>${gameTags(g)}<p>${tt(g, 'summary')}</p></div><div class="game-buttons">${stores || `<span class="btn btn-off">${t('출시 준비 중', 'Coming soon')}</span>`}</div></div></section>`
+    : `<section class="game-hero small">${cover}<div class="wrap"><a class="game-name" href="${all.home[1]}">${appIcon(g, 72)}<b>${tt(g, 'name')}</b></a>${gameTags(g)}</div></section>`)
+    + `<nav class="game-tabs" aria-label="${esc(g.name)}"><div class="wrap">${Object.entries(all).map(([k, [i, href, n]]) => `<a href="${href}"${k === now ? ' aria-current="page"' : ''}>${icon(i)}${t(...n)}</a>`).join('')}</div></nav>`;
+  document.querySelectorAll(`[data-nav="${g.kind}s"]`).forEach(a => a.classList.add('active'));
   return true;
 }
+const coverImg = g => `<span class="game-cover" style="--tint:${esc(g.color)}"><img${g.cover ? '' : ' class="only-icon"'} src="${esc(g.cover || g.icon)}" alt="" loading="lazy"></span>`;
+// 게임 하나를 크게: 그림, 소개, 게임 홈·개발자 노트·커뮤니티로 가는 단추
+export const gameRow = g => {
+  const all = places(g);
+  return `<article class="game"><a class="game-pic" href="${all.home[1]}" tabindex="-1" aria-hidden="true">${coverImg(g)}</a>
+    <div class="game-info"><a class="game-name" href="${all.home[1]}">${appIcon(g, 60)}<span><strong>${tt(g, 'name')}</strong>${gameTags(g)}</span></a><p>${tt(g, 'summary')}</p></div>
+    <div class="game-go">${Object.entries(all).map(([k, [i, href, n]]) => `<a class="btn ${k === 'home' ? 'btn-primary' : 'btn-line'}" href="${href}">${icon(i)}${k !== 'home' ? t(...n) : g.kind === 'app' ? t('앱 홈', 'App home') : t('게임 홈', 'Game home')}</a>`).join('')}</div></article>`;
+};
+export const gameCard = g => `<a class="game-card" href="${link('game.html', { id: g.id })}">${coverImg(g)}<span class="game-name">${appIcon(g, 48)}<span><strong>${tt(g, 'name')}</strong>${gameTags(g)}</span></span></a>`;
+
+// ---- 글 줄. mine: 내 글 목록에서는 작성자 대신 게임·앱 이름을 보여 준다
+export const postRow = (p, mine) => `
+  <li><a href="post.html?id=${encodeURIComponent(p.id)}">
+    <span class="p-main"><span class="p-title"><span class="p-text">${esc(p.title)}</span>${p.has_image && !p.thumb ? icon('image') : ''}</span>
+      <span class="p-meta">${[t(...(BOARDS[p.board] || [p.board])), mine ? p.game && tt(p.game, 'name') : author(p), ago(p.created_at), `<span class="ko">댓글 <em>${p.comment_count}</em></span><span class="en">${p.comment_count} comments</span>`].filter(Boolean).map(x => `<span>${x}</span>`).join('')}<span class="p-more">${t(`추천 ${p.like_count}`, `${p.like_count} likes`)} · ${t(`조회 ${p.view_count}`, `${p.view_count} views`)}</span></span></span>
+    ${p.thumb && api.imageOk(p.thumb) ? `<img class="p-thumb" src="${esc(smallName(p.thumb))}" alt="" loading="lazy">` : ''}
+  </a></li>`;
+document.addEventListener('error', e => { if (e.target.matches?.('.p-thumb')) e.target.remove(); }, true); // 작은 그림이 없으면 자리를 비운다
 // 게임·앱 고르기: 게임과 앱을 나눠서 보여 준다
 export const gameOptions = (list, sel, first) => options({}, sel, first) + Object.entries(KINDS).map(([k, n]) => {
   const of = list.filter(g => g.kind === k);
   return of.length ? `<optgroup label="${esc(tr(...n))}">${options(Object.fromEntries(of.map(g => [g.id, [g.name, g.name_en]])), sel)}</optgroup>` : '';
 }).join('');
 
-export const gameTags = g => `<span class="tags">${g.genre ? `<i>${tt(g, 'genre')}</i>` : ''}${g.platforms.map(p => `<i>${esc(PLATFORMS[p] || p)}</i>`).join('')}</span>`;
-export const gameCard = g => `
-  <a class="game" href="game.html?id=${encodeURIComponent(g.id)}">
-    <span class="game-cover" style="--tint:${esc(g.color)}"><img src="${esc(g.cover || g.icon)}" alt="" loading="lazy"></span>
-    <span class="game-meta"><img class="app-icon" src="${esc(g.icon)}" alt="" width="56" height="56">
-      <span><strong>${tt(g, 'name')}</strong>${gameTags(g)}</span></span>
-    <span class="game-sum">${tt(g, 'summary')}</span>
-  </a>`;
 export const rankRows = list => (list.length
   ? list.map((p, i) => `<li><a href="post.html?id=${encodeURIComponent(p.id)}"><b>${i + 1}</b><span><span class="r-title">${esc(p.title)}</span><small>${t(`추천 ${p.like_count}`, `${p.like_count} likes`)} · ${t(`댓글 ${p.comment_count}`, `${p.comment_count} comments`)}</small></span></a></li>`).join('')
   : `<li>${empty('아직 글이 없습니다.', 'No posts yet.')}</li>`);

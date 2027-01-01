@@ -1,7 +1,7 @@
 // 실제 서버(Supabase) 창구. 권한 확인은 서버(_server/schema.sql)가 한다.
 import { createClient } from './vendor/supabase.js';
 import { SERVER } from './config.js';
-import { InputError, flash } from './ui.js';
+import { InputError, flash, shrink, smallName } from './ui.js';
 
 // 간편 로그인을 취소했거나 실패하고 돌아온 주소: 알림만 남기고 주소를 깨끗이
 if (/[?&#]error_description=/.test(location.href)) {
@@ -49,7 +49,7 @@ async function withPics(list) { // 문의 사진은 비공개라 한 시간짜�
 const pics = (html, owner) => [...String(html || '').matchAll(/\/object\/public\/post\/([^"?\s]+)/g)].map(m => decodeURIComponent(m[1])).filter(p => p.startsWith(owner + '/'));
 async function dropPics(before, after, owner) { // 글에서 빠진 사진 파일을 지운다
   const keep = pics(after, owner), gone = pics(before, owner).filter(p => !keep.includes(p));
-  if (gone.length) { const { error } = await sb.storage.from('post').remove(gone); if (error) console.warn(error); }
+  if (gone.length) { const { error } = await sb.storage.from('post').remove(gone.flatMap(p => [p, smallName(p)])); if (error) console.warn(error); }
 }
 
 // ---- 운영자가 올리는 자료
@@ -70,7 +70,8 @@ export const api = {
   imageOk: s => s.startsWith(OPEN + 'post/') || s.startsWith(OPEN + 'site/') || s.startsWith(SIGNED),
   async upload(blob, bucket) {
     const file = `${crypto.randomUUID()}.${blob.type.split('/')[1].replace('jpeg', 'jpg')}`, path = bucket === 'site' ? file : `${await uid()}/${file}`, box = sb.storage.from(bucket);
-    await ok(box.upload(path, blob, { contentType: blob.type, cacheControl: '31536000' }));
+    const put = (name, b) => ok(box.upload(name, b, { contentType: b.type, cacheControl: '31536000' }));
+    await put(path, blob); if (bucket === 'post') await put(smallName(path), await shrink(blob, 200)); // 글 목록에는 작은 그림을 쓴다
     return bucket === 'inquiry' ? (await ok(box.createSignedUrl(path, 3600))).signedUrl : box.getPublicUrl(path).data.publicUrl;
   },
 

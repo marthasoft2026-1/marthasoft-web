@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { me } from './shell.js';
-import { $, $$, t, tr, tt, esc, icon, empty, field, flash, loginUrl, onSubmit, options, param, cleanHtml, showError, InputError, INQUIRY } from './ui.js';
-import { gameOptions, imagePicker } from './parts.js';
+import { $, $$, t, tr, tt, esc, icon, empty, field, flash, loginUrl, onSubmit, options, param, showError, InputError, INQUIRY } from './ui.js';
+import { gameOptions, imagePicker, prose } from './parts.js';
 
 const MAIL = 'marthasoft2026@gmail.com';
 let faqs = [], cat = '', q = param('q');
@@ -11,7 +11,7 @@ function draw() {
   const w = q.trim().toLowerCase();
   const list = faqs.filter(f => (!cat || f.category === cat) && (!w || [f.question, f.question_en, f.answer, f.answer_en].join(' ').replace(/<[^>]+>/g, ' ').toLowerCase().includes(w)));
   $('#faqs').innerHTML = list.map(f => `<details${w && list.length < 4 ? ' open' : ''}><summary><i>${t(...(INQUIRY[f.category] || INQUIRY.etc))}</i><span>${tt(f, 'question')}</span>${icon('down')}</summary>
-    <div class="prose${f.answer_en ? ' ko' : ''}">${cleanHtml(f.answer, api.imageOk)}</div>${f.answer_en ? `<div class="prose en">${cleanHtml(f.answer_en, api.imageOk)}</div>` : ''}</details>`).join('')
+    ${prose(f, 'answer')}</details>`).join('')
     || empty('찾는 내용이 없으면 1:1 문의를 남겨 주세요.', 'Nothing found. Please contact us below.');
 }
 form.addEventListener('submit', e => { e.preventDefault(); q = form.elements.q.value; draw(); });

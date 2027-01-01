@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { me, needLogin } from './shell.js';
-import { $, $$, t, tt, esc, day, dateTime, empty, field, flash, link, onSubmit, pager, postRow, dialog, showError, toast, INQUIRY } from './ui.js';
-import { checkNickname, checkPassword, NICK_HELP, PW_HELP } from './parts.js';
+import { $, $$, t, tt, esc, day, dateTime, empty, field, flash, link, onSubmit, pager, dialog, showError, toast, INQUIRY } from './ui.js';
+import { checkNickname, checkPassword, postRow, NICK_HELP, PW_HELP } from './parts.js';
 
 const view = $('#view');
 const PROVIDER = { email: ['이메일', 'Email'], google: ['Google', 'Google'], kakao: ['카카오', 'Kakao'], naver: ['네이버', 'Naver'] };
@@ -32,7 +32,7 @@ async function posts() {
 
 async function inquiries() {
   const list = await api.myInquiries();
-  view.innerHTML = `<div class="block-head"><h1>${t('내 문의', 'My inquiries')} <em>${list.length}</em></h1><a class="btn btn-primary btn-sm" href="support.html#ask">${t('문의하기', 'Contact us')}</a></div>
+  view.innerHTML = `<div class="panel-head"><h1>${t('내 문의', 'My inquiries')} <em>${list.length}</em></h1><a class="btn btn-primary btn-sm" href="support.html#ask">${t('문의하기', 'Contact us')}</a></div>
     <div class="faq">${list.map(q => `<details><summary><i class="st-${q.status}">${q.status === 'done' ? t('답변 완료', 'Answered') : t('답변 대기', 'Waiting')}</i><span>${esc(q.title)}</span><time>${day(q.created_at)}</time></summary>
       <div class="qna"><p class="q-meta">${t(...(INQUIRY[q.category] || INQUIRY.etc))}${q.game ? ' · ' + tt(q.game, 'name') : ''}</p><p class="pre">${esc(q.body)}</p>${q.images.length ? `<div class="q-pics">${q.images.filter(api.imageOk).map(s => `<img src="${esc(s)}" alt="">`).join('')}</div>` : ''}
       ${q.answer ? `<div class="answer"><b>${t('마르다소프트 답변', 'Reply from 마르다소프트')}</b><time>${dateTime(q.answered_at)}</time><p class="pre">${esc(q.answer)}</p></div>` : ''}</div></details>`).join('') || empty('문의 내역이 없습니다.', 'You have no inquiries.')}</div>`;

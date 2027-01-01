@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { me } from './shell.js';
-import { $, t, esc, icon, ago, author, dateTime, empty, link, param, ph, postRow, cleanHtml, setTitle, showError, toast, flash, dialog, confirmBox, onSubmit, loginUrl, BOARDS, REASONS } from './ui.js';
-import { gameBar } from './parts.js';
+import { $, t, esc, icon, ago, author, dateTime, empty, link, param, ph, cleanHtml, setTitle, showError, toast, flash, dialog, confirmBox, onSubmit, loginUrl, BOARDS, REASONS } from './ui.js';
+import { gameBar, panelHead, postRow } from './parts.js';
 
 const main = $('#main'), id = param('id');
 const own = x => me && (x.author_id === me.id || me.role === 'admin');
@@ -36,13 +36,13 @@ const wire = (form, parent_id) => onSubmit(form, async ({ body }) => {
 
 try {
   const seen = 'v' + id, p = await api.post(id, { view: !sessionStorage.getItem(seen) });
-  if (!p || !(p.game || own(p))) { $('#game-bar').remove(); main.innerHTML = empty('글을 찾을 수 없습니다. 삭제되었을 수 있습니다.', 'This post was not found. It may have been deleted.', `<a class="btn btn-line" href="./">${t('처음으로', 'Home')}</a>`); }
+  if (!p || !(p.game || own(p))) { $('#game-bar').remove(); main.innerHTML = `<section class="panel">${empty('글을 찾을 수 없습니다. 삭제되었을 수 있습니다.', 'This post was not found. It may have been deleted.', `<a class="btn btn-line" href="./">${t('처음으로', 'Home')}</a>`)}</section>`; }
   else { // 게임을 지우거나 숨기면 그 커뮤니티의 글은 쓴 사람과 관리자에게만 보인다
-    if (p.game) gameBar(p.game, 'community'); else $('#game-bar').remove();
+    if (p.game) { gameBar(p.game, 'community'); api.games.get(p.game.id).then(g => g && gameBar(g, 'community')).catch(console.error); } else $('#game-bar').remove(); // 이름과 아이콘을 먼저, 대표 그림은 오는 대로
     const list = over => (p.game ? link('community.html', { game: p.game.id, ...over }) : 'mypage.html#posts');
     sessionStorage.setItem(seen, 1); setTitle(p.title);
-    main.innerHTML = `
-      <article class="article">
+    main.innerHTML = `<div class="cols"><div class="col">
+      <article class="panel article">
         <header>
           <p class="crumb"><a href="${list({ board: p.board })}">${t(...BOARDS[p.board])}</a></p>
           <h1>${esc(p.title)}</h1>
@@ -57,15 +57,16 @@ try {
           ${own(p) ? `<button type="button" class="text-btn" id="del">${t('삭제', 'Delete')}</button>` : ''}
         </footer>
       </article>
-      <section class="comments">
-        <h2>${t('댓글', 'Comments')} <em id="comment-count">0</em></h2>
+      <section class="panel comments">
+        <div class="panel-head"><h2>${t('댓글', 'Comments')} <em id="comment-count">0</em></h2></div>
         ${me ? commentForm() : `<p class="login-hint"><a href="${esc(loginUrl())}">${t('로그인하고 댓글을 남겨 보세요.', 'Log in to comment.')}</a></p>`}
         <ul id="comments"></ul>
       </section>
-      <section class="others"><h2>${t('다른 글', 'More posts')}</h2><ul class="post-list" id="others"></ul></section>`;
+      </div><aside class="panel others">${panelHead('다른 글', 'More posts')}<ul class="post-list" id="others"></ul></aside></div>`;
     if (me) wire($('.comment-form'), null);
     drawComments().catch(showError);
-    if (!p.game) $('.others').remove(); else api.posts({ game: p.game.id, size: 6 }).then(({ rows }) => { const more = rows.filter(x => x.id !== p.id).slice(0, 5); if (more.length) $('#others').innerHTML = more.map(x => postRow(x)).join(''); else $('.others').remove(); }).catch(showError);
+    const alone = () => { $('.others').remove(); $('.cols').classList.add('one'); };
+    if (!p.game) alone(); else api.posts({ game: p.game.id, size: 6 }).then(({ rows }) => { const more = rows.filter(x => x.id !== p.id).slice(0, 5); if (more.length) $('#others').innerHTML = more.map(x => postRow(x)).join(''); else alone(); }).catch(showError);
 
     $('#like').onclick = async e => {
       const b = e.currentTarget; if (!me) { location.href = loginUrl(); return; }

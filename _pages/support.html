@@ -1,5 +1,5 @@
 <!--meta title_ko="고객센터 - 마르다소프트" title_en="Support - 마르다소프트" desc="마르다소프트 고객센터: 자주 묻는 질문, 1:1 문의, 계정 삭제 안내. Support." nav="support" js="support"-->
-<section class="cs-top">
+<div class="page-hero cs-top">
   <div class="wrap">
     <h1><span class="ko">고객센터</span><span class="en">Support</span></h1>
     <form class="search-field" id="search" role="search">
@@ -7,21 +7,28 @@
       <button type="submit" aria-label="검색 Search"><svg class="icon"><use href="img/icons.svg#search"/></svg></button>
     </form>
   </div>
-</section>
-<main id="main" class="wrap page narrow-page">
-  <section>
-    <div class="block-head"><h2><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2></div>
-    <div class="tabs" id="cats"></div>
-    <div class="faq" id="faqs"></div>
-  </section>
-  <section id="ask" class="cs-ask">
-    <div class="block-head"><h2><span class="ko">1:1 문의</span><span class="en">Contact us</span></h2><a class="more" href="mypage.html#inquiries"><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></a></div>
-    <div id="ask-body"></div>
-  </section>
-  <section class="cs-links">
-    <a href="privacy.html#delete" class="ko"><b>계정 및 데이터 삭제</b><span>삭제 요청 방법과 삭제·보관되는 정보</span></a>
-    <a href="privacy.html#delete-en" class="en"><b>Account &amp; data deletion</b><span>How to request it, and what is deleted or kept</span></a>
-    <a href="terms.html"><b><span class="ko">이용약관</span><span class="en">Terms of Service</span></b><span><span class="ko">서비스 이용 조건</span><span class="en">Conditions of use</span></span></a>
-    <a href="privacy.html"><b><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></b><span><span class="ko">개인정보를 다루는 방법</span><span class="en">How we handle your data</span></span></a>
-  </section>
+</div>
+<main id="main" class="wrap page">
+  <div class="cols">
+    <div class="col">
+      <section class="panel">
+        <div class="panel-head"><h2><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2></div>
+        <div class="tabs" id="cats"></div>
+        <div class="faq" id="faqs"></div>
+      </section>
+      <section class="panel" id="ask">
+        <div class="panel-head"><h2><span class="ko">1:1 문의</span><span class="en">Contact us</span></h2></div>
+        <div id="ask-body"></div>
+      </section>
+    </div>
+    <aside class="panel">
+      <ul class="link-list">
+          <li><a href="mypage.html#inquiries"><span><b><span class="ko">내 문의 내역</span><span class="en">My inquiries</span></b><span class="ko">보낸 문의와 답변</span><span class="en">Your messages and our replies</span></span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></li>
+          <li class="ko"><a href="privacy.html#delete"><span><b>계정 및 데이터 삭제</b>삭제 요청 방법과 삭제·보관되는 정보</span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></li>
+          <li class="en"><a href="privacy.html#delete-en"><span><b>Account &amp; data deletion</b>How to request it, and what is deleted or kept</span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></li>
+          <li><a href="terms.html"><span><b><span class="ko">이용약관</span><span class="en">Terms of Service</span></b><span class="ko">서비스 이용 조건</span><span class="en">Conditions of use</span></span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></li>
+          <li><a href="privacy.html"><span><b><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></b><span class="ko">개인정보를 다루는 방법</span><span class="en">How we handle your data</span></span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#next"/></svg></a></li>
+      </ul>
+    </aside>
+  </div>
 </main>

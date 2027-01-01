@@ -1,8 +1,8 @@
 // 게임·앱 홈페이지 > 커뮤니티
 import { api } from './api.js';
 import './shell.js';
-import { $, t, tr, esc, empty, link, options, pager, param, postRow, setTitle, showError, BOARDS } from './ui.js';
-import { gameBar, rankRows } from './parts.js';
+import { $, t, tr, esc, empty, link, options, pager, param, setTitle, showError, BOARDS } from './ui.js';
+import { gameBar, postRow, rankRows } from './parts.js';
 
 const SIZE = 15, main = $('#main');
 const f = { game: param('game'), board: param('board'), q: param('q'), sort: param('sort'), page: Math.max(1, +param('page') || 1) };

@@ -154,7 +154,7 @@ create or replace function private.game(p_id text, p_all boolean default false) 
 $$ select json_build_object('id', id, 'kind', kind, 'name', name, 'name_en', name_en, 'icon', icon) from public.games where id = p_id and (published or p_all) $$;
 
 create or replace function private.post_row(p public.posts) returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('id', p.id, 'board', p.board, 'game_id', p.game_id, 'author_id', p.author_id, 'title', p.title, 'has_image', p.has_image,
+  select jsonb_build_object('id', p.id, 'board', p.board, 'game_id', p.game_id, 'author_id', p.author_id, 'title', p.title, 'has_image', p.has_image, 'thumb', substring(p.body from '<img[^>]* src="([^"]+)"'),
     'view_count', p.view_count, 'like_count', p.like_count, 'comment_count', p.comment_count, 'created_at', p.created_at, 'updated_at', p.updated_at,
     'author', private.person(p.author_id), 'game', private.game(p.game_id))
 $$;

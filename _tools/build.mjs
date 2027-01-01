@@ -6,7 +6,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const layout = readFileSync(join(root, '_partials', 'layout.html'), 'utf8');
+const part = name => readFileSync(join(root, '_partials', name), 'utf8');
+const layout = part('layout.html').replaceAll('{{NAV}}', part('nav.html').trim()); // 메뉴는 머리와 핸드폰 아래에 함께 나온다
 
 for (const file of readdirSync(join(root, '_pages')).filter(f => f.endsWith('.html'))) {
   const src = readFileSync(join(root, '_pages', file), 'utf8');
@@ -21,7 +22,7 @@ for (const file of readdirSync(join(root, '_pages')).filter(f => f.endsWith('.ht
     .replaceAll('{{URL}}', url)
     .replace('{{SCRIPT}}', meta.js ? `<script type="module" src="js/${meta.js}.js"></script>` : '')
     .replace('{{CONTENT}}', () => src.slice(m[0].length).trim());
-  if (meta.nav) html = html.replace(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" class="active" aria-current="page"`);
+  if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" class="active" aria-current="page"`);
   writeFileSync(join(root, file), html);
   console.log('built', file);
 }

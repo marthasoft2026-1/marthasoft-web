@@ -22,7 +22,7 @@ async function stats() {
     <div class="tiles">${tile('전체 회원', s.members, `오늘 ${num(today.members)}명 가입`)}${tile('커뮤니티 글', s.posts, `오늘 ${num(today.posts)}개`)}${tile('댓글', s.comments, '전체')}${tile('답변 대기 문의', s.open_inquiries, '바로 가기', '#inquiries')}${tile('처리할 신고', s.open_reports, '바로 가기', '#reports')}</div>
     <div class="charts">${barChart('가입', s.daily, 'members')}${barChart('새 글', s.daily, 'posts')}${barChart('문의', s.daily, 'inquiries')}</div>
     <details class="table-view"><summary>날짜별 표로 보기</summary><table><tr><th>날짜</th><th>가입</th><th>새 글</th><th>문의</th></tr>${[...s.daily].reverse().map(r => `<tr><td>${r.day}</td><td>${r.members}</td><td>${r.posts}</td><td>${r.inquiries}</td></tr>`).join('')}</table></details>
-    <h2>게임·앱별</h2>${s.games.length ? `<table class="grid-table"><tr><th>게임·앱</th><th class="n">커뮤니티 글</th><th class="n">문의</th><th class="n">답변 대기</th></tr>${s.games.map(g => `<tr><td><a href="game.html?id=${esc(g.id)}">${esc(g.name)}</a></td><td class="n">${num(g.posts)}</td><td class="n">${num(g.inquiries)}</td><td class="n">${num(g.open_inquiries)}</td></tr>`).join('')}</table>` : none('등록된 게임·앱이 없습니다.')}`;
+    <h2>게임·앱별</h2>${s.games.length ? `<div class="table-scroll"><table class="grid-table"><tr><th>게임·앱</th><th class="n">커뮤니티 글</th><th class="n">문의</th><th class="n">답변 대기</th></tr>${s.games.map(g => `<tr><td><a href="game.html?id=${esc(g.id)}">${esc(g.name)}</a></td><td class="n">${num(g.posts)}</td><td class="n">${num(g.inquiries)}</td><td class="n">${num(g.open_inquiries)}</td></tr>`).join('')}</table></div>` : none('등록된 게임·앱이 없습니다.')}`;
 }
 
 // ---- 문의
@@ -81,7 +81,7 @@ const TABLES = {
     { k: 'title', n: '제목', t: 'text', req: true, wide: true }, { k: 'body', n: '내용', t: 'html', req: true, wide: true }, { k: 'title_en', n: '제목 (영문)', t: 'text', wide: true }, { k: 'body_en', n: '내용 (영문)', t: 'html', wide: true },
     { k: 'pinned', n: '중요 (맨 위에 고정)', t: 'bool' }, common[1]] },
   banners: { name: '메인 배너', title: b => b.title.replace(/\n/g, ' '), sub: b => b.href, img: b => b.image, fields: [
-    { k: 'image', n: '그림 (PC, 1768×840)', t: 'image', req: true }, { k: 'image_mobile', n: '그림 (모바일, 780×840)', t: 'image' }, { k: 'logo', n: '제목 대신 보일 로고 (선택)', t: 'image', wide: true },
+    { k: 'image', n: '그림 (PC, 1920×812)', t: 'image', req: true }, { k: 'image_mobile', n: '그림 (모바일, 780×1000)', t: 'image' }, { k: 'logo', n: '제목 대신 보일 로고 (선택)', t: 'image', wide: true },
     { k: 'title', n: '제목', t: 'area', req: true }, { k: 'title_en', n: '제목 (영문)', t: 'area' }, { k: 'text', n: '설명', t: 'area' }, { k: 'text_en', n: '설명 (영문)', t: 'area' },
     { k: 'button', n: '단추 글자', t: 'text', max: 16, req: true }, { k: 'button_en', n: '단추 글자 (영문)', t: 'text', max: 24 },
     { k: 'href', n: '눌렀을 때 갈 주소', t: 'text', max: 300, req: /^(https?:\/\/|[\w-]+\.html)/, err: 'https:// 로 시작하거나 game.html?id=… 같은 주소를 적어 주세요.', help: '예: game.html?id=dominosaurus', wide: true }, ...common] },
@@ -96,7 +96,7 @@ async function open(key) {
 }
 async function table(key) {
   const [T, store] = await open(key), list = (await store.list({ all: true })).filter(r => !T.kind || r.kind === T.kind);
-  view.innerHTML = `<div class="block-head"><h1>${T.name}</h1><a class="btn btn-primary btn-sm" href="#${key}-new">새로 등록</a></div>
+  view.innerHTML = `<div class="panel-head"><h1>${T.name}</h1><a class="btn btn-primary btn-sm" href="#${key}-new">새로 등록</a></div>
     <ul class="rows">${list.map(r => `<li><a href="#${key}-${encodeURIComponent(r.id)}">${T.img ? `<img src="${esc(T.img(r))}" alt="">` : ''}<span><b>${esc(T.title(r))}</b><small>${esc(T.sub(r))}</small></span>${r.published ? '' : '<i class="st-off">비공개</i>'}</a></li>`).join('') || `<li>${none('등록한 것이 없습니다.')}</li>`}</ul>`;
 }
 async function form(key, id) {

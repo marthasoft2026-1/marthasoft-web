@@ -23,7 +23,6 @@ const menu = () => `
 
 if (me?.nickname) {
   $('#account').innerHTML = `<button type="button" class="me" aria-expanded="false" aria-controls="me-menu">${avatar()}<span>${esc(me.nickname)}</span>${icon('down')}</button><div class="me-menu" id="me-menu" hidden>${menu()}</div>`;
-  $('.nav-account').innerHTML = `<div class="nav-me">${avatar()}<b>${esc(me.nickname)}</b></div><div class="nav-me-links">${menu()}</div>`;
 } else if (!['login.html', 'signup.html', 'reset.html'].includes(page)) {
   document.querySelectorAll('a[href="login.html"]').forEach(a => { a.href = loginUrl(); });
 }
